@@ -1,0 +1,2386 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday, Papa 🎂</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Pinyon+Script&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.2/confetti.browser.min.js"></script>
+    <style>
+      :root {
+        --gold: #d4a853;
+        --gold-light: #f0cb7a;
+        --gold-pale: #fff3d4;
+        --navy: #0b1320;
+        --navy-mid: #12213a;
+        --navy-light: #1e3357;
+        --cream: #faf6ef;
+        --cream-warm: #f5edd8;
+        --charcoal: #1a1a2e;
+        --text-warm: #2c1810;
+        --glow: rgba(212, 168, 83, 0.35);
+        --glass: rgba(255, 255, 255, 0.06);
+        --glass-border: rgba(212, 168, 83, 0.2);
+      }
+
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+      }
+
+      body {
+        background: var(--navy);
+        color: var(--cream);
+        font-family: "DM Sans", sans-serif;
+        overflow-x: hidden;
+        cursor: none;
+      }
+
+      /* ── CUSTOM CURSOR ── */
+      #cursor {
+        position: fixed;
+        width: 12px;
+        height: 12px;
+        background: var(--gold);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        mix-blend-mode: screen;
+        transition: transform 0.1s ease;
+      }
+      #cursor-trail {
+        position: fixed;
+        width: 36px;
+        height: 36px;
+        border: 1px solid rgba(212, 168, 83, 0.4);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9998;
+        transform: translate(-50%, -50%);
+        transition: all 0.18s ease;
+      }
+
+      /* ── SCROLL PROGRESS ── */
+      #progress-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 2px;
+        width: 0%;
+        background: linear-gradient(90deg, var(--gold), var(--gold-light));
+        z-index: 9997;
+        transition: width 0.1s;
+      }
+
+      /* ── LOADING SCREEN ── */
+      #loader {
+        position: fixed;
+        inset: 0;
+        background: var(--navy);
+        z-index: 9000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 24px;
+      }
+      .loader-script {
+        font-family: "Pinyon Script", cursive;
+        font-size: clamp(2.5rem, 8vw, 5rem);
+        color: var(--gold);
+        opacity: 0;
+        animation: fadeScript 1.5s ease forwards 0.3s;
+      }
+      .loader-bar-wrap {
+        width: min(280px, 70vw);
+        height: 1px;
+        background: rgba(212, 168, 83, 0.2);
+        overflow: hidden;
+      }
+      .loader-bar-inner {
+        height: 100%;
+        background: linear-gradient(90deg, var(--gold), var(--gold-light));
+        animation: loadBar 2.2s ease forwards;
+      }
+      @keyframes fadeScript {
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes loadBar {
+        from {
+          width: 0;
+        }
+        to {
+          width: 100%;
+        }
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        padding: 20px 40px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: linear-gradient(
+          to bottom,
+          rgba(11, 19, 32, 0.95),
+          transparent
+        );
+      }
+      .nav-logo {
+        font-family: "Pinyon Script", cursive;
+        font-size: 1.8rem;
+        color: var(--gold);
+        text-decoration: none;
+      }
+      .nav-links {
+        display: flex;
+        gap: 28px;
+        list-style: none;
+      }
+      .nav-links a {
+        font-size: 0.78rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: rgba(250, 246, 239, 0.65);
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+      .nav-links a:hover {
+        color: var(--gold);
+      }
+      #music-btn {
+        background: none;
+        border: 1px solid var(--glass-border);
+        color: var(--gold);
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s;
+        backdrop-filter: blur(8px);
+      }
+      #music-btn:hover {
+        background: var(--glow);
+      }
+
+      /* ── HERO ── */
+      #hero {
+        position: relative;
+        height: 100vh;
+        min-height: 700px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #particles-js {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse 80% 60% at 50% 0%,
+            rgba(212, 168, 83, 0.12) 0%,
+            transparent 70%
+          ),
+          radial-gradient(
+            ellipse 60% 80% at 80% 100%,
+            rgba(30, 51, 87, 0.6) 0%,
+            transparent 70%
+          ),
+          linear-gradient(160deg, #070e1c 0%, #0b1320 50%, #0f1d30 100%);
+        z-index: 0;
+      }
+      .hero-glow {
+        position: absolute;
+        width: 600px;
+        height: 600px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(212, 168, 83, 0.08) 0%,
+          transparent 70%
+        );
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 2;
+        animation: pulseGlow 4s ease-in-out infinite;
+      }
+      @keyframes pulseGlow {
+        0%,
+        100% {
+          opacity: 0.6;
+          transform: translate(-50%, -50%) scale(1);
+        }
+        50% {
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1.1);
+        }
+      }
+      .hero-content {
+        position: relative;
+        z-index: 3;
+        text-align: center;
+        padding: 0 24px;
+        max-width: 900px;
+      }
+      .hero-date {
+        font-size: 0.75rem;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 24px;
+        opacity: 0;
+      }
+      .hero-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(3rem, 10vw, 8rem);
+        font-weight: 300;
+        line-height: 1;
+        color: var(--cream);
+        margin-bottom: 20px;
+        opacity: 0;
+      }
+      .hero-title em {
+        font-style: italic;
+        color: var(--gold-light);
+      }
+      .hero-typed-wrap {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(1.2rem, 3vw, 1.9rem);
+        font-weight: 300;
+        font-style: italic;
+        color: rgba(250, 246, 239, 0.75);
+        min-height: 2.5rem;
+        margin-bottom: 40px;
+        opacity: 0;
+      }
+      .hero-sub {
+        font-size: 0.9rem;
+        letter-spacing: 0.08em;
+        color: rgba(250, 246, 239, 0.5);
+        line-height: 1.7;
+        max-width: 520px;
+        margin: 0 auto 52px;
+        opacity: 0;
+      }
+      .hero-clock {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1rem;
+        color: var(--gold);
+        letter-spacing: 0.2em;
+        opacity: 0;
+      }
+      .scroll-hint {
+        position: absolute;
+        bottom: 36px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 4;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        opacity: 0;
+      }
+      .scroll-hint span {
+        font-size: 0.68rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: rgba(212, 168, 83, 0.6);
+      }
+      .scroll-arrow {
+        width: 1px;
+        height: 40px;
+        background: linear-gradient(to bottom, var(--gold), transparent);
+        animation: scrollPulse 1.8s ease-in-out infinite;
+      }
+      @keyframes scrollPulse {
+        0%,
+        100% {
+          opacity: 0.3;
+          transform: scaleY(1);
+        }
+        50% {
+          opacity: 1;
+          transform: scaleY(1.2);
+        }
+      }
+
+      /* ── SECTION BASE ── */
+      section {
+        position: relative;
+        overflow: hidden;
+      }
+      .section-label {
+        font-size: 0.7rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 16px;
+        display: block;
+      }
+      .section-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(2.2rem, 5vw, 4rem);
+        font-weight: 300;
+        line-height: 1.15;
+        color: var(--cream);
+      }
+      .section-title em {
+        font-style: italic;
+        color: var(--gold-light);
+      }
+      .gold-line {
+        width: 60px;
+        height: 1px;
+        background: linear-gradient(90deg, var(--gold), transparent);
+        margin: 28px 0;
+      }
+
+      /* ── MESSAGE SECTION ── */
+      #message {
+        padding: 120px 24px;
+        background: linear-gradient(180deg, var(--navy) 0%, #0d1a2e 100%);
+      }
+      .message-inner {
+        max-width: 780px;
+        margin: 0 auto;
+      }
+      .message-quote {
+        font-family: "Pinyon Script", cursive;
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        color: var(--gold);
+        line-height: 1.3;
+        margin-bottom: 48px;
+        text-align: center;
+        opacity: 0;
+      }
+      .message-body {
+        font-size: 1.05rem;
+        line-height: 1.95;
+        color: rgba(250, 246, 239, 0.82);
+        font-weight: 300;
+      }
+      .message-body p {
+        margin-bottom: 28px;
+        opacity: 0;
+      }
+      .message-body p:first-child {
+        font-size: 1.15rem;
+      }
+      .message-highlight {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(1.3rem, 3vw, 1.8rem);
+        font-style: italic;
+        color: var(--gold-light);
+        text-align: center;
+        padding: 40px 0;
+        border-top: 1px solid rgba(212, 168, 83, 0.15);
+        border-bottom: 1px solid rgba(212, 168, 83, 0.15);
+        margin: 48px 0;
+        opacity: 0;
+      }
+
+      /* ── TIMELINE ── */
+      #timeline {
+        padding: 100px 24px;
+        background: linear-gradient(180deg, #0d1a2e 0%, var(--navy-mid) 100%);
+      }
+      .timeline-container {
+        max-width: 900px;
+        margin: 60px auto 0;
+        position: relative;
+      }
+      .timeline-spine {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: linear-gradient(
+          to bottom,
+          transparent,
+          var(--gold),
+          transparent
+        );
+        transform: translateX(-50%);
+      }
+      .timeline-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 70px;
+        position: relative;
+        opacity: 0;
+      }
+      .timeline-item:nth-child(odd) {
+        flex-direction: row-reverse;
+      }
+      .timeline-card {
+        width: calc(50% - 40px);
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        border-radius: 16px;
+        padding: 28px 32px;
+        backdrop-filter: blur(12px);
+        transition: all 0.4s ease;
+        cursor: default;
+      }
+      .timeline-card:hover {
+        border-color: var(--gold);
+        background: rgba(212, 168, 83, 0.08);
+        transform: translateY(-4px);
+        box-shadow: 0 20px 60px rgba(212, 168, 83, 0.12);
+      }
+      .timeline-dot {
+        position: absolute;
+        left: 50%;
+        top: 24px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--gold);
+        transform: translateX(-50%);
+        box-shadow: 0 0 20px var(--glow);
+      }
+      .timeline-year {
+        font-size: 0.72rem;
+        letter-spacing: 0.2em;
+        color: var(--gold);
+        text-transform: uppercase;
+        margin-bottom: 10px;
+      }
+      .timeline-card h3 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.35rem;
+        font-weight: 400;
+        color: var(--cream);
+        margin-bottom: 10px;
+      }
+      .timeline-card p {
+        font-size: 0.9rem;
+        line-height: 1.75;
+        color: rgba(250, 246, 239, 0.65);
+      }
+      .timeline-emoji {
+        font-size: 1.6rem;
+        margin-bottom: 12px;
+        display: block;
+      }
+
+      /* ── GALLERY ── */
+    #gallery {
+      padding: 100px 24px;
+      background: var(--navy);
+    }
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .gallery-grid {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 28px;
+    }
+    .gallery-item {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      background: var(--navy-mid);
+      border-radius: 24px;
+      border: 1px solid var(--glass-border);
+      overflow: hidden;   
+      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      width: auto;
+      max-width: 100%;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+    }
+    .gallery-item img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 75vh;        
+      object-fit: contain;
+      transition: transform 0.4s ease;
+      background: #0a0f1a;
+    }
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11, 19, 32, 0.85), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+      pointer-events: none;
+      border-radius: 24px;
+    }
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+    .gallery-caption {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--gold-light);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+    }
+    .gallery-item:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+      box-shadow: 0 28px 48px -12px rgba(212, 168, 83, 0.3);
+      background: rgba(30, 51, 87, 0.7);
+    }
+    @media (max-width: 768px) {
+      .gallery-grid {
+        gap: 20px;
+      }
+      .gallery-item img {
+        max-height: 60vh;
+      }
+      .gallery-overlay {
+        padding: 16px;
+      }
+      .gallery-caption {
+        font-size: 0.9rem;
+      }
+    }
+
+      /* ── REASONS SECTION ── */
+      #reasons {
+        padding: 100px 24px;
+        background: linear-gradient(180deg, var(--navy) 0%, #091527 100%);
+      }
+      .reasons-header {
+        text-align: center;
+        margin-bottom: 64px;
+      }
+      .reasons-grid {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 24px;
+      }
+      .reason-card {
+        perspective: 1000px;
+        height: 220px;
+        cursor: pointer;
+        opacity: 0;
+      }
+      .reason-card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .reason-card:hover .reason-card-inner,
+      .reason-card.flipped .reason-card-inner {
+        transform: rotateY(180deg);
+      }
+      .reason-front,
+      .reason-back {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        border-radius: 20px;
+        padding: 32px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        border: 1px solid var(--glass-border);
+        backdrop-filter: blur(12px);
+      }
+      .reason-front {
+        background: linear-gradient(
+          135deg,
+          rgba(30, 51, 87, 0.8),
+          rgba(18, 33, 58, 0.9)
+        );
+      }
+      .reason-back {
+        background: linear-gradient(
+          135deg,
+          rgba(212, 168, 83, 0.15),
+          rgba(30, 51, 87, 0.8)
+        );
+        transform: rotateY(180deg);
+        border-color: rgba(212, 168, 83, 0.35);
+      }
+      .reason-icon {
+        font-size: 2.5rem;
+        margin-bottom: 14px;
+      }
+      .reason-front h3 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.4rem;
+        font-weight: 400;
+        color: var(--cream);
+      }
+      .reason-back p {
+        font-size: 0.92rem;
+        line-height: 1.75;
+        color: rgba(250, 246, 239, 0.82);
+      }
+      .reason-back .back-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.1rem;
+        color: var(--gold-light);
+        font-style: italic;
+        margin-bottom: 10px;
+      }
+
+      /* ── SURPRISE SECTION ── */
+      #surprise {
+        padding: 120px 24px;
+        text-align: center;
+        background:
+          radial-gradient(
+            ellipse 80% 60% at 50% 50%,
+            rgba(212, 168, 83, 0.07),
+            transparent 70%
+          ),
+          var(--navy-mid);
+      }
+      .surprise-inner {
+        max-width: 620px;
+        margin: 0 auto;
+      }
+      .surprise-inner .section-title {
+        margin-bottom: 20px;
+      }
+      .surprise-desc {
+        font-size: 1rem;
+        color: rgba(250, 246, 239, 0.6);
+        line-height: 1.8;
+        margin-bottom: 48px;
+      }
+      .cake-wrap {
+        font-size: 6rem;
+        margin-bottom: 36px;
+        display: inline-block;
+        animation: cakeFloat 3s ease-in-out infinite;
+        filter: drop-shadow(0 0 30px rgba(212, 168, 83, 0.3));
+      }
+      @keyframes cakeFloat {
+        0%,
+        100% {
+          transform: translateY(0) rotate(-2deg);
+        }
+        50% {
+          transform: translateY(-18px) rotate(2deg);
+        }
+      }
+      .candles-row {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        margin-bottom: 40px;
+      }
+      .candle {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        cursor: pointer;
+      }
+      .candle-flame {
+        width: 14px;
+        height: 22px;
+        background: radial-gradient(
+          ellipse at 50% 80%,
+          #fff176 0%,
+          #ffa726 40%,
+          transparent 100%
+        );
+        border-radius: 50% 50% 30% 30%;
+        animation: flicker 0.3s ease-in-out infinite alternate;
+        transition: all 0.5s;
+      }
+      .candle.blown .candle-flame {
+        opacity: 0;
+        transform: scaleY(0);
+      }
+      @keyframes flicker {
+        0% {
+          transform: scaleX(0.9) scaleY(1.05) skewX(-3deg);
+        }
+        100% {
+          transform: scaleX(1.1) scaleY(0.95) skewX(3deg);
+        }
+      }
+      .candle-body {
+        width: 16px;
+        height: 48px;
+        border-radius: 4px;
+        background: linear-gradient(180deg, #fff 0%, #f5e6c8 100%);
+      }
+      .surprise-btn {
+        position: relative;
+        padding: 18px 52px;
+        background: transparent;
+        border: 1px solid var(--gold);
+        color: var(--gold);
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.85rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        border-radius: 100px;
+        cursor: pointer;
+        overflow: hidden;
+        transition: all 0.4s ease;
+      }
+      .surprise-btn::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, var(--gold), var(--gold-light));
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.4s ease;
+        z-index: 0;
+      }
+      .surprise-btn:hover::before {
+        transform: scaleX(1);
+      }
+      .surprise-btn:hover {
+        color: var(--navy);
+      }
+      .surprise-btn span {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* ── GRATITUDE WALL ── */
+      #gratitude {
+        padding: 100px 24px;
+        background: var(--navy);
+      }
+      .gratitude-header {
+        text-align: center;
+        margin-bottom: 64px;
+      }
+      .messages-wall {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+      }
+      .msg-card {
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        border-radius: 20px;
+        padding: 32px 28px;
+        backdrop-filter: blur(12px);
+        transition: all 0.4s ease;
+        opacity: 0;
+        position: relative;
+        overflow: hidden;
+      }
+      .msg-card::before {
+        content: '"';
+        position: absolute;
+        top: -10px;
+        left: 16px;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 6rem;
+        color: rgba(212, 168, 83, 0.1);
+        line-height: 1;
+      }
+      .msg-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--gold);
+        box-shadow: 0 24px 64px rgba(212, 168, 83, 0.12);
+      }
+      .msg-text {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.05rem;
+        font-style: italic;
+        line-height: 1.8;
+        color: rgba(250, 246, 239, 0.85);
+        margin-bottom: 20px;
+      }
+      .msg-author {
+        font-size: 0.78rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+      .msg-relation {
+        font-size: 0.75rem;
+        color: rgba(250, 246, 239, 0.4);
+        margin-top: 4px;
+      }
+
+      /* ── VIDEO SECTION ── */
+      #video-section {
+        padding: 100px 24px;
+        background: linear-gradient(
+          180deg,
+          var(--navy-mid) 0%,
+          var(--navy) 100%
+        );
+        text-align: center;
+      }
+      .video-wrap {
+        max-width: 800px;
+        margin: 60px auto 0;
+        position: relative;
+        border-radius: 24px;
+        overflow: hidden;
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 0 80px rgba(212, 168, 83, 0.1);
+        aspect-ratio: 16/9;
+        background: var(--navy-mid);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .video-placeholder-icon {
+        font-size: 3rem;
+        color: rgba(212, 168, 83, 0.5);
+      }
+      .video-placeholder-text {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.2rem;
+        font-style: italic;
+        color: rgba(212, 168, 83, 0.5);
+      }
+      .video-placeholder-sub {
+        font-size: 0.8rem;
+        color: rgba(250, 246, 239, 0.3);
+        line-height: 1.6;
+        max-width: 340px;
+        text-align: center;
+      }
+      .video-glow {
+        position: absolute;
+        inset: -2px;
+        border-radius: 26px;
+        background: linear-gradient(
+          135deg,
+          rgba(212, 168, 83, 0.2),
+          transparent,
+          rgba(212, 168, 83, 0.2)
+        );
+        z-index: -1;
+        animation: videoGlow 3s ease-in-out infinite;
+      }
+      @keyframes videoGlow {
+        0%,
+        100% {
+          opacity: 0.5;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      /* ── FAMILY TREE ── */
+      #family-tree {
+        padding: 100px 24px;
+        background: linear-gradient(180deg, #091527 0%, var(--navy-mid) 100%);
+        text-align: center;
+      }
+      .tree-container {
+        max-width: 900px;
+        margin: 60px auto 0;
+        position: relative;
+      }
+      .tree-level {
+        display: flex;
+        justify-content: center;
+        gap: 32px;
+        margin-bottom: 12px;
+        position: relative;
+      }
+      .tree-connector {
+        width: 100%;
+        height: 40px;
+        position: relative;
+        display: flex;
+        justify-content: center;
+        margin-bottom: 12px;
+      }
+      .tree-connector::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: linear-gradient(
+          to bottom,
+          var(--gold),
+          rgba(212, 168, 83, 0.3)
+        );
+      }
+      .tree-connector-h {
+        position: absolute;
+        top: 50%;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(212, 168, 83, 0.5),
+          transparent
+        );
+      }
+      .person-node {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        opacity: 0;
+      }
+      .person-avatar {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--navy-light), var(--navy-mid));
+        border: 2px solid var(--glass-border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        transition: all 0.4s ease;
+        cursor: default;
+      }
+      .person-node.highlight .person-avatar {
+        border-color: var(--gold);
+        background: linear-gradient(
+          135deg,
+          rgba(212, 168, 83, 0.2),
+          rgba(30, 51, 87, 0.8)
+        );
+        box-shadow: 0 0 30px var(--glow);
+      }
+      .person-node:hover .person-avatar {
+        transform: scale(1.1);
+        border-color: var(--gold);
+        box-shadow: 0 0 30px var(--glow);
+      }
+      .person-name {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 0.95rem;
+        font-weight: 400;
+        color: var(--cream);
+      }
+      .person-role {
+        font-size: 0.68rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+      .person-node.highlight .person-name {
+        color: var(--gold-light);
+      }
+
+      /* ── DIGITAL SCRAPBOOK ── */
+      #scrapbook {
+        padding: 100px 24px;
+        background: var(--navy);
+      }
+      .scrapbook-header {
+        text-align: center;
+        margin-bottom: 64px;
+      }
+      .scrapbook-pages {
+        max-width: 900px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 24px;
+      }
+      .scrap-page {
+        background: linear-gradient(145deg, #f5ebd5, #eaddbb);
+        border-radius: 4px;
+        padding: 32px 28px;
+        position: relative;
+        box-shadow:
+          4px 4px 20px rgba(0, 0, 0, 0.4),
+          inset 0 0 40px rgba(0, 0, 0, 0.06);
+        opacity: 0;
+        transform: rotate(var(--rot, 0deg));
+        transition: all 0.4s ease;
+        overflow: hidden;
+      }
+      .scrap-page:hover {
+        transform: rotate(0deg) scale(1.03);
+        z-index: 2;
+      }
+      .scrap-tape {
+        position: absolute;
+        top: -10px;
+        left: 50%;
+        transform: translateX(-50%) rotate(-2deg);
+        width: 60px;
+        height: 22px;
+        background: rgba(255, 220, 100, 0.45);
+        border-radius: 2px;
+      }
+      .scrap-page h3 {
+        font-family: "Pinyon Script", cursive;
+        font-size: 1.9rem;
+        color: #5a3e28;
+        margin-bottom: 12px;
+      }
+      .scrap-page p {
+        font-size: 0.88rem;
+        line-height: 1.75;
+        color: #5a3e28;
+        font-family: "DM Sans", sans-serif;
+      }
+      .scrap-doodle {
+        position: absolute;
+        bottom: 12px;
+        right: 16px;
+        font-size: 2rem;
+        opacity: 0.3;
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        padding: 100px 24px 60px;
+        background: linear-gradient(180deg, var(--navy-mid) 0%, #050d18 100%);
+        text-align: center;
+      }
+      .footer-script {
+        font-family: "Pinyon Script", cursive;
+        font-size: clamp(3rem, 8vw, 6rem);
+        color: var(--gold);
+        line-height: 1.2;
+        margin-bottom: 32px;
+      }
+      .footer-msg {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(1rem, 2.5vw, 1.3rem);
+        font-style: italic;
+        color: rgba(250, 246, 239, 0.6);
+        max-width: 560px;
+        margin: 0 auto 48px;
+        line-height: 1.8;
+      }
+      .heart-pulse {
+        font-size: 2.5rem;
+        display: inline-block;
+        animation: heartbeat 1.2s ease-in-out infinite;
+        margin-bottom: 32px;
+      }
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        14% {
+          transform: scale(1.2);
+        }
+        28% {
+          transform: scale(1);
+        }
+        42% {
+          transform: scale(1.15);
+        }
+        70% {
+          transform: scale(1);
+        }
+      }
+      .made-with {
+        font-size: 0.78rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: rgba(212, 168, 83, 0.4);
+      }
+
+      /* ── MUSIC PLAYER ── */
+      #music-player-wrap {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        z-index: 200;
+      }
+      .music-widget {
+        background: rgba(11, 19, 32, 0.92);
+        border: 1px solid var(--glass-border);
+        border-radius: 60px;
+        padding: 10px 20px 10px 12px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        backdrop-filter: blur(16px);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity 0.5s,
+          transform 0.5s;
+      }
+      .music-widget.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .vinyl {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #333 30%, #111 100%);
+        border: 2px solid rgba(212, 168, 83, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: vinylSpin 4s linear infinite paused;
+      }
+      .vinyl.playing {
+        animation-play-state: running;
+      }
+      @keyframes vinylSpin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .vinyl-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--gold);
+      }
+      .music-info {
+        font-size: 0.78rem;
+        color: rgba(250, 246, 239, 0.7);
+      }
+      .music-title {
+        font-size: 0.82rem;
+        color: var(--gold-light);
+      }
+      .play-pause {
+        background: none;
+        border: none;
+        color: var(--gold);
+        font-size: 1rem;
+        cursor: pointer;
+        padding: 4px;
+      }
+
+      /* ── GLASSMORPHISM DIVIDERS ── */
+      .glass-divider {
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(212, 168, 83, 0.3),
+          transparent
+        );
+        margin: 0;
+      }
+
+      /* ── FLOATING STARS ── */
+      .star {
+        position: fixed;
+        width: 2px;
+        height: 2px;
+        background: var(--gold-light);
+        border-radius: 50%;
+        opacity: 0;
+        z-index: 0;
+        pointer-events: none;
+        animation: starFloat linear infinite;
+      }
+      @keyframes starFloat {
+        0% {
+          opacity: 0;
+          transform: translateY(0) scale(0);
+        }
+        10% {
+          opacity: 0.7;
+        }
+        90% {
+          opacity: 0.5;
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-100vh) scale(1);
+        }
+      }
+
+      /* ── MOBILE ── */
+      @media (max-width: 768px) {
+        nav {
+          padding: 16px 20px;
+        }
+        .nav-links {
+          display: none;
+        }
+        .timeline-spine {
+          left: 24px;
+        }
+        .timeline-item,
+        .timeline-item:nth-child(odd) {
+          flex-direction: column;
+          align-items: flex-start;
+          padding-left: 60px;
+        }
+        .timeline-card {
+          width: 100%;
+        }
+        .timeline-dot {
+          left: 24px;
+        }
+        .reasons-grid {
+          grid-template-columns: 1fr;
+        }
+        .tree-level {
+          gap: 16px;
+        }
+        .person-avatar {
+          width: 54px;
+          height: 54px;
+          font-size: 1.3rem;
+        }
+        .person-name {
+          font-size: 0.8rem;
+        }
+        .person-role {
+          font-size: 0.6rem;
+        }
+      }
+
+      /* ── UTILS ── */
+      .text-center {
+        text-align: center;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- LOADER -->
+    <div id="loader">
+      <div class="loader-script">Happy Birthday</div>
+      <div class="loader-bar-wrap"><div class="loader-bar-inner"></div></div>
+    </div>
+
+    <!-- CURSOR -->
+    <div id="cursor"></div>
+    <div id="cursor-trail"></div>
+
+    <!-- SCROLL PROGRESS -->
+    <div id="progress-bar"></div>
+
+    <!-- NAV -->
+    <nav>
+      <a href="#hero" class="nav-logo">Dad ♡</a>
+      <ul class="nav-links">
+        <li><a href="#message">Message</a></li>
+        <li><a href="#timeline">Story</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reasons">Reasons</a></li>
+        <li><a href="#surprise">Surprise</a></li>
+        <li><a href="#gratitude">From Us</a></li>
+      </ul>
+      <button id="music-btn" title="Toggle music">♪</button>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+      <div class="hero-bg"></div>
+      <div id="particles-js"></div>
+      <div class="hero-glow"></div>
+
+      <!-- Floating stars generated by JS -->
+
+      <div class="hero-content">
+        <div class="hero-date">
+          Today is your special day, Pa — and we’re super thankful for you
+        </div>
+        <h1 class="hero-title">Happy Birthday,<br /><em>Papa</em></h1>
+        <div class="hero-typed-wrap">
+          <span id="typed-text"></span>
+        </div>
+        <p class="hero-sub">
+          Even if layo ka pirmi for 9 months, we always feel your love here at home.<br />
+          Thank you for sacrificing so much for our family, Papa.
+        </p>
+        <div class="hero-clock" id="hero-clock">Loading time...</div>
+      </div>
+
+      <div class="scroll-hint">
+        <span>Scroll</span>
+        <div class="scroll-arrow"></div>
+      </div>
+    </section>
+
+    <div class="glass-divider"></div>
+
+    <!-- MESSAGE -->
+    <section id="message">
+      <div class="message-inner">
+        <span class="section-label">A letter from the heart</span>
+        <div class="message-quote">
+          "The love of a father is a compass that never fails."
+        </div>
+
+        <div class="message-body">
+          <p>
+            Happy Birthday, Papa. Kabalo ko nga dili lalim imong work as a seaman. Every time mubiya ka for many months, sakit pud sa amo, pero kabalo mi nga ginabuhat nimo tanan para sa among future.
+          </p>
+
+          <p>
+            Nine months ka mawala sa balay, then two months ra ta magkuyog. Mao nang every moment nga naa ka diri sa amo is super important gyud para namo.
+          </p>
+
+          <p>
+            Usahay mingawon mi kaayo nimo, especially during birthdays, holidays, or simple family dinners nga kulang without you. Pero bisan layo ka sa dagat, imong love ma feel gihapon namo everyday.
+          </p>
+
+          <div class="message-highlight">
+            "Thank you for crossing oceans just to give us a better life, Pa."
+          </div>
+
+          <p>
+            Kabalo ko nga kapoy imong trabaho. Daghang risks, stress, ug kakapoy sa barko. Pero despite ana tanan, you still continue fighting for us and our dreams.
+          </p>
+
+          <p>
+            Thank you for every sacrifice, every call, every message, and every moment nga you try your best nga mahimong present bisan layo kaayo ka.
+          </p>
+
+          <p>
+            Papa, proud kaayo mi sa imo. You are not just our father — ikaw among hero. Happy Birthday, Pa. We love you so much and we miss you always.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="glass-divider"></div>
+
+    <!-- TIMELINE -->
+    <section id="timeline">
+      <div style="max-width: 900px; margin: 0 auto; text-align: center">
+        <span class="section-label">Through the years</span>
+        <h2 class="section-title">A Life <em>Well Lived</em></h2>
+        <div class="gold-line" style="margin: 28px auto"></div>
+      </div>
+
+      <div class="timeline-container">
+        <div class="timeline-spine"></div>
+
+        <div class="timeline-item">
+          <div class="timeline-card">
+            <span class="timeline-emoji">🌅</span>
+            <div class="timeline-year">The Beginning</div>
+            <h3>A Boy with Big Dreams</h3>
+            <p>
+              Long before we knew you as "Dad," you were a dreamer with fire in
+              your eyes and the world ahead of you. You built your future from
+              scratch — with nothing but grit, faith, and heart.
+            </p>
+          </div>
+          <div class="timeline-dot"></div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-card">
+            <span class="timeline-emoji">💍</span>
+            <div class="timeline-year">A New Chapter</div>
+            <h3>The Day Love Became Home</h3>
+            <p>
+              You found Mom. And suddenly the world made sense. You built
+              something rare — a love that wasn't just romantic, but steady,
+              deep, and real. The kind of love we all try to find someday.
+            </p>
+          </div>
+          <div class="timeline-dot"></div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-card">
+            <span class="timeline-emoji">👶</span>
+            <div class="timeline-year">The Greatest Moment</div>
+            <h3>The Day You Became Dad</h3>
+            <p>
+              Everything changed. You held a tiny, fragile life in your arms — and without hesitation, you made the silent promise every great father makes: I will give this child everything I have.
+            </p>
+          </div>
+          <div class="timeline-dot"></div>
+        </div>
+
+        <!-- REPLACED: The Man Who Crossed Oceans (Seaman version) -->
+        <div class="timeline-item">
+          <div class="timeline-card">
+            <span class="timeline-emoji">🌊🚢</span>
+            <div class="timeline-year">Crossing Oceans</div>
+            <h3>The Man Who Crossed Oceans</h3>
+            <p>
+              For many years, mubiya ka sa amo for months para mag work sa barko. Lisod kaayo being away from family, pero you still did it because you love us so much.
+            </p>
+          </div>
+          <div class="timeline-dot"></div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-card">
+            <span class="timeline-emoji">😂</span>
+            <div class="timeline-year">The Good Times</div>
+            <h3>Memories That Make Us Laugh</h3>
+            <p>
+              Your jokes that landed perfectly. Your dancing that was terrible
+              but hilarious. The road trips with terrible directions. The family
+              dinners where everyone talked too loud. Pure gold.
+            </p>
+          </div>
+          <div class="timeline-dot"></div>
+        </div>
+
+        <!-- REPLACED: Our Hero, Wherever You Are -->
+        <div class="timeline-item">
+          <div class="timeline-card">
+            <span class="timeline-emoji">🌟</span>
+            <div class="timeline-year">Always in Our Hearts</div>
+            <h3>Our Hero, Wherever You Are</h3>
+            <p>
+              Bisan naa ka sa dagat or layo sa amo, ikaw gihapon among strength ug inspiration every single day.
+            </p>
+          </div>
+          <div class="timeline-dot"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="glass-divider"></div>
+
+    <!-- GALLERY -->
+    <section id="gallery">
+      <div class="gallery-header">
+        <span class="section-label">Captured in time</span>
+        <h2 class="section-title">Our <em>Favorite Frames</em></h2>
+        <div class="gold-line" style="margin: 28px auto"></div>
+        <p
+          style="
+            font-size: 0.9rem;
+            color: rgba(250, 246, 239, 0.5);
+            max-width: 480px;
+            margin: 0 auto;
+            line-height: 1.7;
+          "
+        >
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <div class="gallery-placeholder">
+            <img src="pic1.jpg" alt="A favorite childhood photo of Dad">
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-caption">The early days</span>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-placeholder">
+            <img src="pic2.jpg" alt="A family photo from a vacation">
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-caption">Family joy</span>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-placeholder">
+            <img src="pic3.jpg" alt="A family vacation memory">
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-caption">Adventure time</span>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-placeholder">
+            <img src="pic4.jpg" alt="A beautiful family portrait">
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-caption">Us, together</span>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-placeholder">
+            <img src="pic5.jpg" alt="Dad doing something he loves">
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-caption">In his element</span>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-placeholder">
+            <img src="pic6.jpg" alt="A quiet, tender family moment">
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-caption">Love, always</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="glass-divider"></div>
+
+    <!-- REASONS -->
+    <section id="reasons">
+      <div class="reasons-header">
+        <span class="section-label">The list could go on forever</span>
+        <h2 class="section-title">Why You Are <em>The Best Dad</em></h2>
+        <div class="gold-line" style="margin: 28px auto"></div>
+        <p
+          style="
+            font-size: 0.9rem;
+            color: rgba(250, 246, 239, 0.5);
+            max-width: 440px;
+            margin: 0 auto;
+            line-height: 1.7;
+          "
+        >
+          Hover each card to reveal the love inside.
+        </p>
+      </div>
+
+      <div class="reasons-grid">
+        <div class="reason-card">
+          <div class="reason-card-inner">
+            <div class="reason-front">
+              <div class="reason-icon">🛡️</div>
+              <h3>You Always Protect Us</h3>
+            </div>
+            <div class="reason-back">
+              <div class="back-title">Our Shield</div>
+              <p>
+                No matter what storms came, you stood between us and harm. We
+                never had to face anything alone — because you were always
+                there.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="reason-card">
+          <div class="reason-card-inner">
+            <div class="reason-front">
+              <div class="reason-icon">📚</div>
+              <h3>Your Wisdom Is Unmatched</h3>
+            </div>
+            <div class="reason-back">
+              <div class="back-title">Life's Greatest Teacher</div>
+              <p>
+                Every lesson you gave us — about hard work, about character,
+                about love — we carry with us every single day.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="reason-card">
+          <div class="reason-card-inner">
+            <div class="reason-front">
+              <div class="reason-icon">😄</div>
+              <h3>You Make Everything Fun</h3>
+            </div>
+            <div class="reason-back">
+              <div class="back-title">The Family Comedian</div>
+              <p>
+                Your humor could light up any room. Even on hard days, you found
+                a way to make us laugh. That is a rare and beautiful gift.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="reason-card">
+          <div class="reason-card-inner">
+            <div class="reason-front">
+              <div class="reason-icon">💪</div>
+              <h3>Your Strength Inspires Us</h3>
+            </div>
+            <div class="reason-back">
+              <div class="back-title">Unbreakable</div>
+              <p>
+                You never crumbled. Even when we couldn't see your pain, you
+                held everything together. Your resilience is the blueprint we
+                all follow.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="reason-card">
+          <div class="reason-card-inner">
+            <div class="reason-front">
+              <div class="reason-icon">❤️</div>
+              <h3>You Love Unconditionally</h3>
+            </div>
+            <div class="reason-back">
+              <div class="back-title">No Conditions. Ever.</div>
+              <p>
+                Your love has no fine print, no expiration date, no conditions.
+                It is the most honest and pure thing we have ever known.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="reason-card">
+          <div class="reason-card-inner">
+            <div class="reason-front">
+              <div class="reason-icon">🌱</div>
+              <h3>You Believed in Our Dreams</h3>
+            </div>
+            <div class="reason-back">
+              <div class="back-title">Our Greatest Supporter</div>
+              <p>
+                When we doubted ourselves, you never did. You planted seeds of
+                confidence in us that grow taller every year.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="glass-divider"></div>
+
+    <!-- FAMILY TREE -->
+    <section id="family-tree">
+      <span class="section-label">The roots and branches</span>
+      <h2 class="section-title">Our <em>Family</em></h2>
+      <div class="gold-line" style="margin: 28px auto"></div>
+
+      <div class="tree-container">
+        <!-- Level 1: Dad (center, highlighted) -->
+        <div class="tree-level">
+          <div class="person-node highlight">
+            <div class="person-avatar">👨</div>
+            <div class="person-name">Papa</div>
+            <div class="person-role">The Heart of it All</div>
+          </div>
+        </div>
+
+        <div class="tree-connector"></div>
+
+        <!-- Level 2: Mom + Dad siblings -->
+        <div class="tree-level">
+          <div class="person-node">
+            <div class="person-avatar">👩</div>
+            <div class="person-name">Mama</div>
+            <div class="person-role">Partner & Love</div>
+          </div>
+        </div>
+
+        <div class="tree-connector"></div>
+
+        <!-- Level 3: Children -->
+        <div class="tree-level">
+          <div class="person-node">
+            <div class="person-avatar">🧒</div>
+            <div class="person-name">Liam</div>
+            <div class="person-role">Son</div>
+          </div>
+          <div class="person-node">
+            <div class="person-avatar">👦</div>
+            <div class="person-name">Luke</div>
+            <div class="person-role">Son</div>
+          </div>
+        </div>
+
+        <p
+          style="
+            margin-top: 40px;
+            font-size: 0.85rem;
+            color: rgba(212, 168, 83, 0.45);
+            font-style: italic;
+          "
+        >
+        </p>
+      </div>
+    </section>
+
+    <div class="glass-divider"></div>
+
+    <div class="glass-divider"></div>
+
+    <!-- DIGITAL SCRAPBOOK -->
+    <section id="scrapbook">
+      <div class="scrapbook-header">
+        <span class="section-label">Pages of love</span>
+        <h2 class="section-title">A Little <em>Scrapbook</em></h2>
+        <div class="gold-line" style="margin: 28px auto"></div>
+      </div>
+      <div class="scrapbook-pages">
+        <!-- REPLACED: Coming Home scrapbook card -->
+        <div class="scrap-page" style="--rot: -2deg">
+          <div class="scrap-tape"></div>
+          <h3>Coming Home</h3>
+          <p>
+            One of the happiest moments for us is seeing you finally walk through the door after many months away. Murag complete na pud among home.
+          </p>
+          <div class="scrap-doodle">🚪🏡</div>
+        </div>
+        <div class="scrap-page" style="--rot: 1.5deg">
+          <div class="scrap-tape"></div>
+          <h3>Your best advice:</h3>
+          <p>
+            "Work hard in silence. Let your success make the noise." We didn't
+            understand it then. We do now. You were always 10 years ahead of us.
+          </p>
+          <div class="scrap-doodle">💡</div>
+        </div>
+        <div class="scrap-page" style="--rot: -1deg">
+          <div class="scrap-tape"></div>
+          <h3>The funniest memory</h3>
+          <p>
+            That time you tried to fix something in the house and turned a
+            5-minute job into a full weekend project. Your determination was
+            both terrifying and inspiring.
+          </p>
+          <div class="scrap-doodle">🔧</div>
+        </div>
+        <div class="scrap-page" style="--rot: 2deg">
+          <div class="scrap-tape"></div>
+          <h3>What we love most</h3>
+          <p>
+            The way you say "I love you" without saying it at all. In packed
+            lunches. In driving us across town. In showing up. In staying.
+          </p>
+          <div class="scrap-doodle">❤️</div>
+        </div>
+        <div class="scrap-page" style="--rot: -1.5deg">
+          <div class="scrap-tape"></div>
+          <h3>A prayer for you:</h3>
+          <p>
+            May every good thing you planted in us bloom back to you — as
+            health, as joy, as peace, as years and years more of celebration.
+          </p>
+          <div class="scrap-doodle">🙏</div>
+        </div>
+        <div class="scrap-page" style="--rot: 1deg">
+          <div class="scrap-tape"></div>
+          <h3>Today we celebrate</h3>
+          <p>
+            Every gray hair earned with love. Every laugh line carved by joy.
+            Every year that made you more <em>you</em>. You are extraordinary.
+          </p>
+          <div class="scrap-doodle">🎂</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="glass-divider"></div>
+
+    <!-- SURPRISE -->
+    <section id="surprise">
+      <div class="surprise-inner">
+        <span class="section-label" style="display: block; margin-bottom: 16px"
+          >The moment you've been waiting for</span
+        >
+        <h2 class="section-title">It's Time to <em>Celebrate!</em></h2>
+        <div class="gold-line" style="margin: 28px auto"></div>
+        <div class="cake-wrap">🎂</div>
+
+        <div class="candles-row" id="candles-row">
+          <!-- generated by JS -->
+        </div>
+
+        <p class="surprise-desc">
+          Blow out the candles (click them!) then press the button for your
+          birthday surprise.
+        </p>
+        <button class="surprise-btn" id="celebrate-btn">
+          <span>🎉 Celebrate Dad!</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="glass-divider"></div>
+
+    <!-- GRATITUDE WALL (UPDATED) -->
+    <section id="gratitude">
+      <div class="gratitude-header">
+        <span class="section-label">Words from the heart</span>
+        <h2 class="section-title">From <em>All of Us</em></h2>
+        <div class="gold-line" style="margin: 28px auto"></div>
+      </div>
+
+      <div class="messages-wall">
+        <div class="msg-card">
+          <div class="msg-text">Thank you for sacrificing being away from us just to give us a better future, Pa.</div>
+          <div class="msg-author">Your Family</div>
+          <div class="msg-relation">Forever grateful</div>
+        </div>
+        <div class="msg-card">
+          <div class="msg-text">Every time mubiya ka, mingawon gyud mi. But we’re always proud of you, Papa.</div>
+          <div class="msg-author">Your Children</div>
+          <div class="msg-relation">Always missing you</div>
+        </div>
+        <div class="msg-card">
+          <div class="msg-text">Distance never changed how much we love you. Bisan layo ka sa dagat, close gihapon kaayo ka sa among hearts.</div>
+          <div class="msg-author">Mom & Kids</div>
+          <div class="msg-relation">Home is where you are</div>
+        </div>
+        <div class="msg-card">
+          <div class="msg-text">Thank you for every sacrifice, every overtime, and every lonely night sa barko just for us.</div>
+          <div class="msg-author">Your Family</div>
+          <div class="msg-relation">We see everything</div>
+        </div>
+        <div class="msg-card">
+          <div class="msg-text">The best moments are always when you finally come home after many months away.</div>
+          <div class="msg-author">All of Us</div>
+          <div class="msg-relation">Waiting for you</div>
+        </div>
+        <div class="msg-card">
+          <div class="msg-text">Happy Birthday, Papa. We may not always say it, but we appreciate and love you more than words can explain.</div>
+          <div class="msg-author">Your Loved Ones</div>
+          <div class="msg-relation">Always and forever</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="glass-divider"></div>
+
+    <!-- FOOTER (UPDATED) -->
+    <footer>
+      <div class="footer-script">Happy Birthday,<br />Pa</div>
+      <p class="footer-msg">
+        No matter how far the ocean takes you, Papa, our love and gratitude for you will always stay here waiting at home.
+      </p>
+      <div class="heart-pulse">❤️</div>
+      <p class="made-with">
+        Made with love · For the greatest dad in the world
+      </p>
+    </footer>
+
+    <!-- MUSIC PLAYER -->
+    <div id="music-player-wrap">
+      <div class="music-widget" id="music-widget">
+        <div class="vinyl" id="vinyl"><div class="vinyl-dot"></div></div>
+        <div class="music-info">
+          <div class="music-title">A Melody for Dad</div>
+          <div>Birthday Serenade</div>
+        </div>
+        <button class="play-pause" id="play-pause-btn" title="Play/Pause">
+          ▶
+        </button>
+      </div>
+    </div>
+
+    <!-- HIDDEN AUDIO -->
+    <audio id="bg-music" loop>
+      <source src="Tahanan - El Manu - Wedding Version Cover by VYNCE.mp3" type="audio/mp3" />
+    </audio>
+
+    <script>
+      // ── REGISTER GSAP PLUGINS ──
+      gsap.registerPlugin(ScrollTrigger, TextPlugin);
+
+      // ── CURSOR ──
+      const cursor = document.getElementById("cursor");
+      const trail = document.getElementById("cursor-trail");
+      let mx = 0,
+        my = 0,
+        tx = 0,
+        ty = 0;
+
+      document.addEventListener("mousemove", (e) => {
+        mx = e.clientX;
+        my = e.clientY;
+        cursor.style.left = mx + "px";
+        cursor.style.top = my + "px";
+      });
+      function animateTrail() {
+        tx += (mx - tx) * 0.12;
+        ty += (my - ty) * 0.12;
+        trail.style.left = tx + "px";
+        trail.style.top = ty + "px";
+        requestAnimationFrame(animateTrail);
+      }
+      animateTrail();
+
+      // ── PROGRESS BAR ──
+      window.addEventListener("scroll", () => {
+        const pct =
+          (window.scrollY / (document.body.scrollHeight - window.innerHeight)) *
+          100;
+        document.getElementById("progress-bar").style.width = pct + "%";
+      });
+
+      // ── LOADER ──
+      window.addEventListener("load", () => {
+        setTimeout(() => {
+          gsap.to("#loader", {
+            opacity: 0,
+            duration: 0.8,
+            ease: "power2.inOut",
+            onComplete: () => {
+              document.getElementById("loader").style.display = "none";
+              initHero();
+            },
+          });
+        }, 2400);
+      });
+
+      // ── CLOCK ──
+      function updateClock() {
+        const now = new Date();
+        const h = String(now.getHours()).padStart(2, "0");
+        const m = String(now.getMinutes()).padStart(2, "0");
+        const s = String(now.getSeconds()).padStart(2, "0");
+        const months = [
+          "January",
+          "February",
+          "March",
+          "April",
+          "May",
+          "June",
+          "July",
+          "August",
+          "September",
+          "October",
+          "November",
+          "December",
+        ];
+        const days = [
+          "Sunday",
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ];
+        document.getElementById("hero-clock").textContent =
+          `${days[now.getDay()]} · ${months[now.getMonth()]} ${now.getDate()} · ${h}:${m}:${s}`;
+      }
+      setInterval(updateClock, 1000);
+      updateClock();
+
+      // ── PARTICLES ──
+      particlesJS("particles-js", {
+        particles: {
+          number: { value: 70, density: { enable: true, value_area: 900 } },
+          color: { value: ["#D4A853", "#F0CB7A", "#ffffff"] },
+          shape: { type: "circle" },
+          opacity: {
+            value: 0.4,
+            random: true,
+            anim: { enable: true, speed: 1, opacity_min: 0.1, sync: false },
+          },
+          size: { value: 2.5, random: true },
+          line_linked: {
+            enable: true,
+            distance: 130,
+            color: "#D4A853",
+            opacity: 0.1,
+            width: 1,
+          },
+          move: {
+            enable: true,
+            speed: 0.8,
+            direction: "none",
+            random: true,
+            out_mode: "out",
+          },
+        },
+        interactivity: {
+          detect_on: "canvas",
+          events: {
+            onhover: { enable: true, mode: "bubble" },
+            onclick: { enable: true, mode: "push" },
+          },
+          modes: {
+            bubble: { distance: 150, size: 5, duration: 2, opacity: 0.6 },
+            push: { particles_nb: 4 },
+          },
+        },
+        retina_detect: true,
+      });
+
+      // ── FLOATING STARS ──
+      function createStars() {
+        for (let i = 0; i < 18; i++) {
+          const star = document.createElement("div");
+          star.className = "star";
+          star.style.left = Math.random() * 100 + "vw";
+          star.style.bottom = "-10px";
+          star.style.animationDuration = 8 + Math.random() * 12 + "s";
+          star.style.animationDelay = Math.random() * 10 + "s";
+          star.style.width = star.style.height = 1 + Math.random() * 3 + "px";
+          document.body.appendChild(star);
+        }
+      }
+      createStars();
+
+      // ── HERO ANIMATION ──
+      function initHero() {
+        const tl = gsap.timeline();
+        tl.to(
+          ".hero-date",
+          { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" },
+          0.2,
+        )
+          .to(
+            ".hero-title",
+            { opacity: 1, y: 0, duration: 1.1, ease: "power3.out" },
+            0.5,
+          )
+          .to(".hero-typed-wrap", { opacity: 1, duration: 0.6 }, 1.0)
+          .to(
+            ".hero-sub",
+            { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" },
+            1.2,
+          )
+          .to(".hero-clock", { opacity: 1, duration: 0.6 }, 1.5)
+          .to(".scroll-hint", { opacity: 1, duration: 0.8 }, 1.8);
+
+        gsap.set([".hero-date", ".hero-title", ".hero-sub"], { y: 30 });
+
+        new Typed("#typed-text", {
+          strings: [
+            "The best father ever.",
+            "Our hero.",
+            "Thank you for everything, Pa.",
+            "Our strongest supporter.",
+            "We love you very much, Pa.",
+          ],
+          typeSpeed: 55,
+          backSpeed: 30,
+          loop: true,
+          startDelay: 1000,
+          backDelay: 2400,
+        });
+      }
+
+      // ── SCROLL ANIMATIONS ──
+      gsap.utils.toArray(".message-body p").forEach((el, i) => {
+        gsap.to(el, {
+          opacity: 1,
+          y: 0,
+          duration: 0.9,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 85%",
+            toggleActions: "play none none none",
+          },
+          delay: i * 0.1,
+        });
+        gsap.set(el, { y: 24 });
+      });
+
+      ScrollTrigger.create({
+        trigger: ".message-quote",
+        start: "top 82%",
+        onEnter: () =>
+          gsap.to(".message-quote", {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: "power3.out",
+          }),
+      });
+      gsap.set(".message-quote", { y: 30 });
+
+      ScrollTrigger.create({
+        trigger: ".message-highlight",
+        start: "top 85%",
+        onEnter: () =>
+          gsap.to(".message-highlight", {
+            opacity: 1,
+            duration: 1,
+            ease: "power2.out",
+          }),
+      });
+
+      gsap.utils.toArray(".timeline-item").forEach((el, i) => {
+        gsap.to(el, {
+          opacity: 1,
+          x: 0,
+          duration: 0.9,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 82%",
+            toggleActions: "play none none none",
+          },
+        });
+        gsap.set(el, { x: i % 2 === 0 ? 50 : -50 });
+      });
+
+      gsap.utils.toArray(".gallery-item").forEach((el, i) => {
+        gsap.to(el, {
+          opacity: 1,
+          scale: 1,
+          duration: 0.7,
+          ease: "back.out(1.4)",
+          scrollTrigger: { trigger: el, start: "top 88%" },
+          delay: (i % 3) * 0.12,
+        });
+        gsap.set(el, { scale: 0.92 });
+      });
+
+      gsap.utils.toArray(".reason-card").forEach((el, i) => {
+        gsap.to(el, {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          ease: "power3.out",
+          scrollTrigger: { trigger: el, start: "top 88%" },
+          delay: (i % 3) * 0.1,
+        });
+        gsap.set(el, { y: 40 });
+      });
+
+      gsap.utils.toArray(".msg-card").forEach((el, i) => {
+        gsap.to(el, {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          ease: "power3.out",
+          scrollTrigger: { trigger: el, start: "top 88%" },
+          delay: (i % 3) * 0.1,
+        });
+        gsap.set(el, { y: 32 });
+      });
+
+      gsap.utils.toArray(".scrap-page").forEach((el, i) => {
+        gsap.to(el, {
+          opacity: 1,
+          duration: 0.8,
+          ease: "power2.out",
+          scrollTrigger: { trigger: el, start: "top 88%" },
+          delay: i * 0.1,
+        });
+      });
+
+      gsap.utils.toArray(".person-node").forEach((el, i) => {
+        gsap.to(el, {
+          opacity: 1,
+          scale: 1,
+          duration: 0.7,
+          ease: "back.out(1.5)",
+          scrollTrigger: { trigger: "#family-tree", start: "top 70%" },
+          delay: i * 0.15,
+        });
+        gsap.set(el, { scale: 0.7 });
+      });
+
+      // ── CANDLES ──
+      const candlesRow = document.getElementById("candles-row");
+      const candleColors = [
+        "#FF6B6B",
+        "#FFD93D",
+        "#6BCB77",
+        "#4D96FF",
+        "#FF6BFF",
+        "#FF9A3C",
+        "#A8EDEA",
+      ];
+      for (let i = 0; i < 7; i++) {
+        const candle = document.createElement("div");
+        candle.className = "candle";
+        candle.innerHTML = `<div class="candle-flame"></div><div class="candle-body" style="background: linear-gradient(180deg, #fff 0%, ${candleColors[i]} 100%);"></div>`;
+        candle.addEventListener("click", () =>
+          candle.classList.toggle("blown"),
+        );
+        candlesRow.appendChild(candle);
+      }
+
+      // ── CELEBRATE BUTTON ──
+      document.getElementById("celebrate-btn").addEventListener("click", () => {
+        const count = 300;
+        const defaults = {
+          startVelocity: 30,
+          spread: 360,
+          ticks: 80,
+          zIndex: 9998,
+        };
+        function randomInRange(min, max) {
+          return Math.random() * (max - min) + min;
+        }
+        const interval = setInterval(() => {
+          const particleCount = 50;
+          confetti({
+            ...defaults,
+            particleCount,
+            origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 },
+            colors: ["#D4A853", "#F0CB7A", "#fff", "#1E3357", "#FFD700"],
+          });
+          confetti({
+            ...defaults,
+            particleCount,
+            origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 },
+            colors: ["#D4A853", "#F0CB7A", "#FF6B6B", "#6BCB77", "#4D96FF"],
+          });
+        }, 180);
+        setTimeout(() => clearInterval(interval), 3600);
+
+        document
+          .querySelectorAll(".candle")
+          .forEach((c) => c.classList.add("blown"));
+
+        confetti({
+          particleCount: 180,
+          angle: 90,
+          spread: 120,
+          origin: { x: 0.5, y: 0.5 },
+          colors: ["#D4A853", "#FFF3D4", "#F0CB7A"],
+          scalar: 1.3,
+        });
+      });
+
+      // ── MUSIC ──
+      let musicPlaying = false;
+      const audio = document.getElementById("bg-music");
+      const vinyl = document.getElementById("vinyl");
+      const ppBtn = document.getElementById("play-pause-btn");
+      const musicBtn = document.getElementById("music-btn");
+      const widget = document.getElementById("music-widget");
+
+      function showWidget() {
+        widget.classList.add("visible");
+      }
+      setTimeout(showWidget, 3500);
+
+      function toggleMusic() {
+        if (musicPlaying) {
+          audio.pause();
+          vinyl.classList.remove("playing");
+          ppBtn.textContent = "▶";
+          musicBtn.textContent = "♪";
+        } else {
+          audio.play().catch(() => {});
+          vinyl.classList.add("playing");
+          ppBtn.textContent = "⏸";
+          musicBtn.textContent = "🔊";
+        }
+        musicPlaying = !musicPlaying;
+      }
+      document
+        .getElementById("play-pause-btn")
+        .addEventListener("click", toggleMusic);
+      musicBtn.addEventListener("click", toggleMusic);
+
+      // ── REASON CARD FLIP ON MOBILE ──
+      document.querySelectorAll(".reason-card").forEach((card) => {
+        card.addEventListener("click", () => card.classList.toggle("flipped"));
+      });
+
+      // ── MAGNETIC BUTTONS ──
+      document.querySelectorAll(".surprise-btn").forEach((btn) => {
+        btn.addEventListener("mousemove", (e) => {
+          const rect = btn.getBoundingClientRect();
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
+          gsap.to(btn, {
+            x: x * 0.3,
+            y: y * 0.3,
+            duration: 0.4,
+            ease: "power2.out",
+          });
+        });
+        btn.addEventListener("mouseleave", () => {
+          gsap.to(btn, {
+            x: 0,
+            y: 0,
+            duration: 0.6,
+            ease: "elastic.out(1,0.5)",
+          });
+        });
+      });
+
+      // ── CURSOR HOVER EFFECTS ──
+      document
+        .querySelectorAll("a, button, .gallery-item, .reason-card, .msg-card")
+        .forEach((el) => {
+          el.addEventListener("mouseenter", () =>
+            gsap.to("#cursor", { scale: 2.5, duration: 0.3 }),
+          );
+          el.addEventListener("mouseleave", () =>
+            gsap.to("#cursor", { scale: 1, duration: 0.3 }),
+          );
+        });
+
+      // ── PARALLAX ON HERO ──
+      document.addEventListener("mousemove", (e) => {
+        const x = (e.clientX / window.innerWidth - 0.5) * 20;
+        const y = (e.clientY / window.innerHeight - 0.5) * 12;
+        gsap.to(".hero-glow", {
+          x: x * 1.5,
+          y: y * 1.5,
+          duration: 1.2,
+          ease: "power1.out",
+        });
+        gsap.to(".hero-content", {
+          x: x * 0.4,
+          y: y * 0.4,
+          duration: 1.2,
+          ease: "power1.out",
+        });
+      });
+
+      // ── SMOOTH ANCHOR SCROLL ──
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          const target = document.querySelector(a.getAttribute("href"));
+          if (target) target.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      console.log(
+        "%c♡ Happy Birthday, Dad! ♡",
+        "color: #D4A853; font-size: 24px; font-family: Georgia, serif;",
+      );
+      console.log("%cMade with love ✨", "color: #F0CB7A; font-size: 14px;");
+    </script>
+  </body>
+</html>
